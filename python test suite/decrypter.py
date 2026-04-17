@@ -2,14 +2,19 @@
 # Final implementation will be in c++
 
 import math
-
+import encrypter
 # key generation step
-p = 57 
-q = 61
-n = p * q
+
 phi = (p - 1) * (q - 1)
 e = 19
 # (d * e) mod phi = 1
 d = pow(e, -1, phi)
 
-cipher = 1234
+ciphertext = 1234
+
+# decryption step
+# plaintext = (ciphertext^d) mod n
+plaintext = pow(ciphertext, d, n)
+
+print(plaintext)
+
